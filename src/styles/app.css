@@ -47,6 +47,8 @@ button.add { background: #fff; border: 1px dashed #9ca3af; color: #374151; borde
   .workspace { display: block; }
   .preview { padding: 0; overflow: visible; }
   .cv-page { width: auto; min-height: 0; margin: 0; box-shadow: none; padding: 0.5in; }
+  .classic-entry, .modern-card, .main-entry, .rail-entry,
+  .classic-section, .modern-section, .sidebar-section { break-inside: avoid; }
 }
 
 /* Classic template */
@@ -78,3 +80,18 @@ button.add { background: #fff; border: 1px dashed #9ca3af; color: #374151; borde
 .modern-sub { font-style: italic; color: #4b5563; margin-top: 2px; }
 .modern-text { margin: 4px 0; white-space: pre-line; }
 .modern-bullets { margin: 4px 0 0; padding-left: 18px; }
+
+/* Sidebar template */
+.sidebar-heading { margin-bottom: 12px; }
+.sidebar-heading h1 { font-size: 24px; margin: 0; }
+.sidebar-heading p { margin: 2px 0 0; color: #333; }
+.sidebar-body { display: flex; gap: 20px; }
+.sidebar-rail { width: 32%; border-right: 1px solid #e5e7eb; padding-right: 16px; }
+.sidebar-main { flex: 1; }
+.sidebar-section { margin-bottom: 14px; }
+.sidebar-section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #000; padding-bottom: 2px; margin: 0 0 6px; }
+.rail-line { margin: 4px 0; font-size: 10.5px; }
+.rail-entry { margin-bottom: 8px; font-size: 10.5px; }
+.rail-date { color: #333; }
+.main-entry { margin-bottom: 10px; }
+.main-note { margin: 3px 0; white-space: pre-line; }
