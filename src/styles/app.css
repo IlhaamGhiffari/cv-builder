@@ -63,3 +63,18 @@ button.add { background: #fff; border: 1px dashed #9ca3af; color: #374151; borde
 .entry-note { margin: 2px 0; white-space: pre-line; }
 .entry-bullets { margin: 4px 0 0; padding-left: 18px; }
 .entry-bullets li { margin-bottom: 2px; }
+
+/* Modern template */
+.modern { --accent: #2563eb; }
+.modern-heading { margin-bottom: 16px; }
+.modern-heading h1 { font-size: 26px; margin: 0; color: var(--accent); }
+.modern-contact { margin: 4px 0 0; font-size: 11px; }
+.modern-section { margin-bottom: 16px; }
+.modern-section h2 { font-size: 15px; color: var(--accent); margin: 0 0 8px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+.modern-card { border-left: 3px solid var(--accent); background: #f9fafb; padding: 8px 12px; margin-bottom: 10px; border-radius: 0 6px 6px 0; }
+.modern-head { display: flex; justify-content: space-between; }
+.modern-title { font-weight: 600; }
+.modern-dates { font-size: 10px; color: #4b5563; }
+.modern-sub { font-style: italic; color: #4b5563; margin-top: 2px; }
+.modern-text { margin: 4px 0; white-space: pre-line; }
+.modern-bullets { margin: 4px 0 0; padding-left: 18px; }
