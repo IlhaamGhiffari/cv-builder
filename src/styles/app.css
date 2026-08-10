@@ -40,13 +40,17 @@ button.add { background: #fff; border: 1px dashed #9ca3af; color: #374151; borde
 .cv-page a { color: #000; }
 
 @media print {
-  @page { size: letter; margin: 0.5in; }
+  /* margin: 0 suppresses the browser's default header/footer (which would
+     print the page URL, e.g. localhost:5173, in the footer). box-decoration-
+     break: clone repeats the 0.5in padding on every page so multi-page CVs
+     keep a margin on all pages, not just the first. */
+  @page { size: letter; margin: 0; }
   body { background: #fff; }
   .toolbar, .editor { display: none; }
   .app { height: auto; display: block; }
   .workspace { display: block; }
   .preview { padding: 0; overflow: visible; }
-  .cv-page { width: auto; min-height: 0; margin: 0; box-shadow: none; padding: 0; }
+  .cv-page { width: auto; min-height: 0; margin: 0; box-shadow: none; padding: 0.5in; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .classic-entry, .modern-card, .main-entry, .rail-entry,
   .classic-section, .modern-section, .sidebar-section { break-inside: avoid; }
 }
