@@ -48,3 +48,18 @@ button.add { background: #fff; border: 1px dashed #9ca3af; color: #374151; borde
   .preview { padding: 0; overflow: visible; }
   .cv-page { width: auto; min-height: 0; margin: 0; box-shadow: none; padding: 0.5in; }
 }
+
+/* Classic template */
+.classic-heading { text-align: center; margin-bottom: 14px; }
+.classic-heading h1 { font-size: 26px; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; }
+.classic-contact { margin: 4px 0 0; font-size: 11px; }
+.classic-section { margin-bottom: 14px; }
+.classic-section h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1.5px solid #000; padding-bottom: 2px; margin: 0 0 6px; }
+.classic-entry { margin-bottom: 8px; }
+.entry-head { display: flex; justify-content: space-between; }
+.entry-title { font-weight: 600; }
+.entry-dates { font-style: italic; color: #333; }
+.entry-sub { font-style: italic; color: #333; }
+.entry-note { margin: 2px 0; white-space: pre-line; }
+.entry-bullets { margin: 4px 0 0; padding-left: 18px; }
+.entry-bullets li { margin-bottom: 2px; }
