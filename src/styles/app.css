@@ -40,13 +40,13 @@ button.add { background: #fff; border: 1px dashed #9ca3af; color: #374151; borde
 .cv-page a { color: #000; }
 
 @media print {
-  @page { size: letter; margin: 0; }
+  @page { size: letter; margin: 0.5in; }
   body { background: #fff; }
   .toolbar, .editor { display: none; }
   .app { height: auto; display: block; }
   .workspace { display: block; }
   .preview { padding: 0; overflow: visible; }
-  .cv-page { width: auto; min-height: 0; margin: 0; box-shadow: none; padding: 0.5in; }
+  .cv-page { width: auto; min-height: 0; margin: 0; box-shadow: none; padding: 0; }
   .classic-entry, .modern-card, .main-entry, .rail-entry,
   .classic-section, .modern-section, .sidebar-section { break-inside: avoid; }
 }

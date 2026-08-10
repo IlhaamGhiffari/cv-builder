@@ -11,7 +11,7 @@ export default function Toolbar({ cv, setCV, template, setTemplate }) {
     a.href = url
     a.download = 'cv.json'
     a.click()
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 0)
   }
 
   const importJson = (e) => {

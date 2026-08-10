@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { KEY, TEMPLATE_IDS, loadCV, saveCV } from './cv.js'
+import { TEMPLATE_IDS, loadCV, saveCV } from './cv.js'
 
 const TEMPLATE_KEY = 'cv-builder-template'
 
@@ -29,6 +29,3 @@ export function useTemplate() {
   }, [template])
   return [template, setTemplate]
 }
-
-// KEY imported so the template key coexists with the CV key in the same module namespace
-export { KEY }

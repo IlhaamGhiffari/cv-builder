@@ -1,5 +1,5 @@
 import { SECTION_LABELS } from '../../cv.js'
-import { separated } from './shared.jsx'
+import { sectionHasContent, separated } from './shared.jsx'
 
 export default function ModernTemplate({ cv }) {
   const { heading } = cv
@@ -16,7 +16,7 @@ export default function ModernTemplate({ cv }) {
         <h1>{heading.name}</h1>
         <p className="modern-contact">{separated(contact, ' · ')}</p>
       </header>
-      {cv.order.filter((k) => cv[k].enabled).map((k) => (
+      {cv.order.filter((k) => cv[k].enabled && sectionHasContent(cv[k])).map((k) => (
         <section key={k} className="modern-section">
           <h2>{SECTION_LABELS[k]}</h2>
           {renderContent(k, cv[k])}

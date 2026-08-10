@@ -1,5 +1,5 @@
 import { SECTION_LABELS } from '../../cv.js'
-import { separated } from './shared.jsx'
+import { sectionHasContent, separated } from './shared.jsx'
 
 function Section({ title, children }) {
   return (
@@ -53,7 +53,7 @@ export default function ClassicTemplate({ cv }) {
     ...heading.links.filter((l) => l.label && l.url).map((l) => <a key={l.url} href={l.url}>{l.label}</a>),
   ].filter(Boolean)
 
-  const body = cv.order.filter((k) => cv[k].enabled).map((k) => {
+  const body = cv.order.filter((k) => cv[k].enabled && sectionHasContent(cv[k])).map((k) => {
     const s = cv[k]
     let content
     switch (k) {

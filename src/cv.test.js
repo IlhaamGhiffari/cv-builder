@@ -17,6 +17,10 @@ describe('parseCV', () => {
     expect(parseCV(JSON.stringify({ heading: { name: 1 }, about: { enabled: true } }))).toBeNull()
     expect(parseCV(JSON.stringify({ heading: { name: 'X' }, about: { enabled: true }, work: { enabled: true, entries: [42] } }))).toBeNull()
   })
+
+  it('rejects heading with a non-string email', () => {
+    expect(parseCV(JSON.stringify({ ...sampleCV(), heading: { ...sampleCV().heading, email: {} } }))).toBeNull()
+  })
 })
 
 describe('loadCV / saveCV', () => {

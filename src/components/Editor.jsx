@@ -1,7 +1,10 @@
 import { SECTION_KEYS, SECTION_LABELS, emptyCV, moveIn } from '../cv.js'
 import SectionEditor from './SectionEditor.jsx'
+import { EntryList, TextField } from './fields.jsx'
 
 export default function Editor({ cv, setCV }) {
+  const patchHeading = (fn) => setCV((prev) => ({ ...prev, heading: fn(prev.heading) }))
+
   const toggle = (key) =>
     setCV((prev) => ({ ...prev, [key]: { ...prev[key], enabled: !prev[key].enabled } }))
 
@@ -25,6 +28,27 @@ export default function Editor({ cv, setCV }) {
 
   return (
     <div className="editor">
+      <details className="section-editor" open>
+        <summary><span>Heading</span></summary>
+        <div className="entry-list">
+          <TextField label="Name" value={cv.heading.name} onChange={(v) => patchHeading((h) => ({ ...h, name: v }))} />
+          <TextField label="Location" value={cv.heading.location} onChange={(v) => patchHeading((h) => ({ ...h, location: v }))} />
+          <TextField label="Email" value={cv.heading.email} onChange={(v) => patchHeading((h) => ({ ...h, email: v }))} />
+          <TextField label="Phone" value={cv.heading.phone} onChange={(v) => patchHeading((h) => ({ ...h, phone: v }))} />
+          <EntryList
+            entries={cv.heading.links}
+            onAdd={() => patchHeading((h) => ({ ...h, links: [...h.links, { label: '', url: '' }] }))}
+            onRemove={(i) => patchHeading((h) => ({ ...h, links: h.links.filter((_, j) => j !== i) }))}
+            onMove={(i, d) => patchHeading((h) => ({ ...h, links: moveIn(h.links, i, d) }))}
+            renderEntry={(l, i) => (
+              <>
+                <TextField label="Label" value={l.label} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, label: v } : x)) }))} />
+                <TextField label="URL" value={l.url} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, url: v } : x)) }))} />
+              </>
+            )}
+          />
+        </div>
+      </details>
       {missing.length > 0 && (
         <select
           className="add-section"

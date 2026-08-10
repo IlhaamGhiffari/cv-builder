@@ -1,11 +1,12 @@
 import { SECTION_LABELS } from '../../cv.js'
+import { sectionHasContent } from './shared.jsx'
 
 const RAIL = ['skills', 'certifications']
 const MAIN = ['about', 'education', 'work', 'organization', 'projects', 'other']
 
 export default function SidebarTemplate({ cv }) {
   const { heading } = cv
-  const enabled = cv.order.filter((k) => cv[k].enabled)
+  const enabled = cv.order.filter((k) => cv[k].enabled && sectionHasContent(cv[k]))
   const rail = enabled.filter((k) => RAIL.includes(k))
   const main = enabled.filter((k) => MAIN.includes(k))
 

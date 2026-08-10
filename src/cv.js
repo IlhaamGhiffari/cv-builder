@@ -162,7 +162,7 @@ export function sampleCV() {
 export function validateCVShape(v) {
   if (!isObj(v)) return false
   const h = v.heading
-  if (!isObj(h) || !isStr(h.name)) return false
+  if (!isObj(h) || !isStr(h.name) || !isStr(h.email) || !isStr(h.location) || !isStr(h.phone)) return false
   if (!isArr(h.links) || !h.links.every((l) => isObj(l) && isStr(l.label) && isStr(l.url))) return false
 
   for (const k of SECTION_KEYS) {
