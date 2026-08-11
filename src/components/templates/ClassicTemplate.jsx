@@ -1,5 +1,5 @@
 import { SECTION_LABELS } from '../../cv.js'
-import { sectionHasContent, separated } from './shared.jsx'
+import { safeHref, sectionHasContent, separated } from './shared.jsx'
 
 function Section({ title, children }) {
   return (
@@ -50,7 +50,7 @@ export default function ClassicTemplate({ cv }) {
     heading.location,
     heading.email && <a key="mail" href={`mailto:${heading.email}`}>{heading.email}</a>,
     heading.phone,
-    ...heading.links.filter((l) => l.label && l.url).map((l) => <a key={l.url} href={l.url}>{l.label}</a>),
+    ...heading.links.filter((l) => l.label && l.url).map((l) => <a key={l.url} href={safeHref(l.url)}>{l.label}</a>),
   ].filter(Boolean)
 
   const body = cv.order.filter((k) => cv[k].enabled && sectionHasContent(cv[k])).map((k) => {

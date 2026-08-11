@@ -1,5 +1,5 @@
 import { SECTION_LABELS } from '../../cv.js'
-import { sectionHasContent } from './shared.jsx'
+import { safeHref, sectionHasContent } from './shared.jsx'
 
 const RAIL = ['skills', 'certifications']
 const MAIN = ['about', 'education', 'work', 'organization', 'projects', 'other']
@@ -22,7 +22,7 @@ export default function SidebarTemplate({ cv }) {
             {heading.email && <p><a href={`mailto:${heading.email}`}>{heading.email}</a></p>}
             {heading.phone && <p>{heading.phone}</p>}
             {heading.links.filter((l) => l.label && l.url).map((l) => (
-              <p key={l.url}><a href={l.url}>{l.label}</a></p>
+              <p key={l.url}><a href={safeHref(l.url)}>{l.label}</a></p>
             ))}
           </Section>
           {rail.map((k) => (
