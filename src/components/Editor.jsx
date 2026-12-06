@@ -1,6 +1,9 @@
 import { SECTION_KEYS, SECTION_LABELS, emptyCV, moveIn } from '../cv.js'
 import SectionEditor from './SectionEditor.jsx'
-import { EntryList, TextField } from './fields.jsx'
+import { EntryList, IconButton, TextField } from './fields.jsx'
+import { ChevronIcon, DownIcon, TrashIcon, UpIcon } from './icons.jsx'
+
+const itemCount = (s) => s.entries?.length ?? s.groups?.length ?? null
 
 export default function Editor({ cv, setCV }) {
   const patchHeading = (fn) => setCV((prev) => ({ ...prev, heading: fn(prev.heading) }))
@@ -25,56 +28,76 @@ export default function Editor({ cv, setCV }) {
     setCV((prev) => ({ ...prev, [key]: emptyCV()[key], order: [...prev.order, key] }))
 
   const missing = SECTION_KEYS.filter((k) => !cv.order.includes(k))
+  const stop = (e) => e.stopPropagation()
 
   return (
     <div className="editor">
-      <details className="section-editor" open>
-        <summary><span>Heading</span></summary>
-        <div className="entry-list">
-          <TextField label="Name" value={cv.heading.name} onChange={(v) => patchHeading((h) => ({ ...h, name: v }))} />
+      <details className="section-card" open>
+        <summary>
+          <ChevronIcon className="chevron" />
+          <span className="section-name">Your details</span>
+        </summary>
+        <div className="section-body">
+          <TextField label="Full name" value={cv.heading.name} onChange={(v) => patchHeading((h) => ({ ...h, name: v }))} />
+          <div className="field-pair">
+            <TextField label="Email" type="email" value={cv.heading.email} onChange={(v) => patchHeading((h) => ({ ...h, email: v }))} />
+            <TextField label="Phone" type="tel" value={cv.heading.phone} onChange={(v) => patchHeading((h) => ({ ...h, phone: v }))} />
+          </div>
           <TextField label="Location" value={cv.heading.location} onChange={(v) => patchHeading((h) => ({ ...h, location: v }))} />
-          <TextField label="Email" value={cv.heading.email} onChange={(v) => patchHeading((h) => ({ ...h, email: v }))} />
-          <TextField label="Phone" value={cv.heading.phone} onChange={(v) => patchHeading((h) => ({ ...h, phone: v }))} />
           <EntryList
+            addLabel="Add link"
             entries={cv.heading.links}
             onAdd={() => patchHeading((h) => ({ ...h, links: [...h.links, { label: '', url: '' }] }))}
             onRemove={(i) => patchHeading((h) => ({ ...h, links: h.links.filter((_, j) => j !== i) }))}
             onMove={(i, d) => patchHeading((h) => ({ ...h, links: moveIn(h.links, i, d) }))}
             renderEntry={(l, i) => (
-              <>
-                <TextField label="Label" value={l.label} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, label: v } : x)) }))} />
-                <TextField label="URL" value={l.url} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, url: v } : x)) }))} />
-              </>
+              <div className="field-pair">
+                <TextField label="Shown as" value={l.label} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, label: v } : x)) }))} />
+                <TextField label="URL" type="url" placeholder="https://" value={l.url} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, url: v } : x)) }))} />
+              </div>
             )}
           />
         </div>
       </details>
+
+      {cv.order.map((key, i) => {
+        const count = itemCount(cv[key])
+        const on = cv[key].enabled
+        return (
+          <details key={key} className={`section-card${on ? '' : ' is-off'}`} open>
+            <summary>
+              <ChevronIcon className="chevron" />
+              <span className="section-name">
+                {SECTION_LABELS[key]}
+                {count !== null && <span className="section-count">{count}</span>}
+              </span>
+              <label className="switch" title={on ? 'Shown in CV' : 'Hidden from CV'} onClick={stop}>
+                <input type="checkbox" checked={on} onChange={() => toggle(key)} aria-label={`Show ${SECTION_LABELS[key]} in CV`} />
+                <span className="switch-track" aria-hidden="true" />
+              </label>
+              <span className="section-tools" onClick={stop}>
+                <IconButton label="Move section up" onClick={() => moveSection(i, -1)} disabled={i === 0}><UpIcon /></IconButton>
+                <IconButton label="Move section down" onClick={() => moveSection(i, 1)} disabled={i === cv.order.length - 1}><DownIcon /></IconButton>
+                <IconButton label={`Remove ${SECTION_LABELS[key]}`} className="icon-btn danger" onClick={() => removeSection(key)}><TrashIcon /></IconButton>
+              </span>
+            </summary>
+            <div className="section-body">
+              <SectionEditor cv={cv} sectionKey={key} setCV={setCV} />
+            </div>
+          </details>
+        )
+      })}
+
       {missing.length > 0 && (
-        <select
-          className="add-section"
-          value=""
-          onChange={(e) => e.target.value && addSection(e.target.value)}
-        >
-          <option value="">+ Add section</option>
-          {missing.map((k) => (
-            <option key={k} value={k}>{SECTION_LABELS[k]}</option>
-          ))}
-        </select>
+        <div className="add-section">
+          <span>Add a section</span>
+          <div className="add-section-options">
+            {missing.map((k) => (
+              <button key={k} type="button" onClick={() => addSection(k)}>+ {SECTION_LABELS[k]}</button>
+            ))}
+          </div>
+        </div>
       )}
-      {cv.order.map((key, i) => (
-        <details key={key} className="section-editor" open>
-          <summary>
-            <span>{SECTION_LABELS[key]}</span>
-            <label className="show-hide" title="Show in CV">
-              <input type="checkbox" checked={cv[key].enabled} onChange={() => toggle(key)} /> on
-            </label>
-            <button type="button" onClick={() => moveSection(i, -1)} disabled={i === 0}>↑</button>
-            <button type="button" onClick={() => moveSection(i, 1)} disabled={i === cv.order.length - 1}>↓</button>
-            <button type="button" onClick={() => removeSection(key)}>×</button>
-          </summary>
-          <SectionEditor cv={cv} sectionKey={key} setCV={setCV} />
-        </details>
-      ))}
     </div>
   )
 }

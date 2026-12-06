@@ -1,5 +1,12 @@
 import { useState } from 'react'
 import { parseCV } from '../cv.js'
+import { DownloadIcon, SaveIcon, UploadIcon, XIcon } from './icons.jsx'
+
+const TEMPLATES = [
+  { id: 'classic', label: 'Classic' },
+  { id: 'modern', label: 'Modern' },
+  { id: 'sidebar', label: 'Sidebar' },
+]
 
 export default function Toolbar({ cv, setCV, template, setTemplate }) {
   const [error, setError] = useState('')
@@ -25,7 +32,7 @@ export default function Toolbar({ cv, setCV, template, setTemplate }) {
         setCV(parsed)
         setError('')
       } else {
-        setError('Invalid CV JSON file - nothing changed.')
+        setError('That file isn’t a CV export from this app. Your CV wasn’t changed.')
       }
     }
     reader.readAsText(file)
@@ -33,22 +40,46 @@ export default function Toolbar({ cv, setCV, template, setTemplate }) {
 
   return (
     <header className="toolbar">
-      <h1>CV Builder</h1>
-      <label>
-        Template
-        <select value={template} onChange={(e) => setTemplate(e.target.value)}>
-          <option value="classic">Classic</option>
-          <option value="modern">Modern</option>
-          <option value="sidebar">Sidebar</option>
-        </select>
-      </label>
-      <button type="button" onClick={exportJson}>Export JSON</button>
-      <label className="btn">
-        Import JSON
-        <input type="file" accept="application/json" hidden onChange={importJson} />
-      </label>
-      <button type="button" className="primary" onClick={() => window.print()}>Download PDF</button>
-      {error && <span className="error">{error}</span>}
+      <h1 className="wordmark">CV Builder</h1>
+
+      <div className="template-picker" role="radiogroup" aria-label="Template">
+        {TEMPLATES.map((t) => (
+          <label key={t.id} className={`template-option${template === t.id ? ' is-active' : ''}`}>
+            <input
+              type="radio"
+              name="template"
+              value={t.id}
+              checked={template === t.id}
+              onChange={() => setTemplate(t.id)}
+            />
+            <span className={`template-thumb thumb-${t.id}`} aria-hidden="true" />
+            {t.label}
+          </label>
+        ))}
+      </div>
+
+      <div className="toolbar-actions">
+        <label className="tool-btn">
+          <UploadIcon />
+          <span>Import</span>
+          <input type="file" accept="application/json" onChange={importJson} />
+        </label>
+        <button type="button" className="tool-btn" onClick={exportJson}>
+          <SaveIcon />
+          <span>Save JSON</span>
+        </button>
+        <button type="button" className="pdf-btn" onClick={() => window.print()}>
+          <DownloadIcon />
+          Download PDF
+        </button>
+      </div>
+
+      {error && (
+        <div className="toolbar-error" role="alert">
+          <span>{error}</span>
+          <button type="button" aria-label="Dismiss" onClick={() => setError('')}><XIcon /></button>
+        </div>
+      )}
     </header>
   )
 }
