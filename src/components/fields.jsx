@@ -1,3 +1,4 @@
+import { useId, useState } from 'react'
 import { DownIcon, PlusIcon, TrashIcon, UpIcon, XIcon } from './icons.jsx'
 
 export function IconButton({ label, children, ...rest }) {
@@ -8,11 +9,28 @@ export function IconButton({ label, children, ...rest }) {
   )
 }
 
-export function TextField({ label, value, onChange, type = 'text', placeholder }) {
+// `validate` returns an error message or ''. The error shows once the user
+// leaves the field (or straight away for bad data that was already there,
+// e.g. from an imported file), and clears as soon as the value is fixed.
+// `clean` filters each keystroke, e.g. to keep letters out of a phone number.
+export function TextField({ label, value, onChange, type = 'text', placeholder, inputMode, validate, clean }) {
+  const errorId = useId()
+  const [touched, setTouched] = useState(() => !!validate?.(value))
+  const error = touched && validate ? validate(value) : ''
   return (
-    <label className="field">
+    <label className={`field${error ? ' has-error' : ''}`}>
       <span>{label}</span>
-      <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <input
+        type={type}
+        value={value}
+        placeholder={placeholder}
+        inputMode={inputMode}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        onBlur={() => setTouched(true)}
+        onChange={(e) => onChange(clean ? clean(e.target.value) : e.target.value)}
+      />
+      {error && <small id={errorId} className="field-error">{error}</small>}
     </label>
   )
 }

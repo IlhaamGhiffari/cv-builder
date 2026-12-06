@@ -1,6 +1,7 @@
 import { SECTION_KEYS, SECTION_LABELS, emptyCV, moveIn } from '../cv.js'
 import SectionEditor from './SectionEditor.jsx'
 import { EntryList, IconButton, TextField } from './fields.jsx'
+import { cleanPhone, emailError, phoneError, urlError } from '../validate.js'
 import { ChevronIcon, DownIcon, TrashIcon, UpIcon } from './icons.jsx'
 
 const itemCount = (s) => s.entries?.length ?? s.groups?.length ?? null
@@ -40,8 +41,8 @@ export default function Editor({ cv, setCV }) {
         <div className="section-body">
           <TextField label="Full name" value={cv.heading.name} onChange={(v) => patchHeading((h) => ({ ...h, name: v }))} />
           <div className="field-pair">
-            <TextField label="Email" type="email" value={cv.heading.email} onChange={(v) => patchHeading((h) => ({ ...h, email: v }))} />
-            <TextField label="Phone" type="tel" value={cv.heading.phone} onChange={(v) => patchHeading((h) => ({ ...h, phone: v }))} />
+            <TextField label="Email" type="email" placeholder="name@example.com" validate={emailError} value={cv.heading.email} onChange={(v) => patchHeading((h) => ({ ...h, email: v }))} />
+            <TextField label="Phone" type="tel" inputMode="tel" placeholder="+62 812 3456 7890" validate={phoneError} clean={cleanPhone} value={cv.heading.phone} onChange={(v) => patchHeading((h) => ({ ...h, phone: v }))} />
           </div>
           <TextField label="Location" value={cv.heading.location} onChange={(v) => patchHeading((h) => ({ ...h, location: v }))} />
           <EntryList
@@ -53,7 +54,7 @@ export default function Editor({ cv, setCV }) {
             renderEntry={(l, i) => (
               <div className="field-pair">
                 <TextField label="Shown as" value={l.label} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, label: v } : x)) }))} />
-                <TextField label="URL" type="url" placeholder="https://" value={l.url} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, url: v } : x)) }))} />
+                <TextField label="URL" type="url" placeholder="https://" validate={urlError} value={l.url} onChange={(v) => patchHeading((h) => ({ ...h, links: h.links.map((x, j) => (j === i ? { ...x, url: v } : x)) }))} />
               </div>
             )}
           />

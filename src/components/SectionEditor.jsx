@@ -1,4 +1,5 @@
 import { moveIn } from '../cv.js'
+import { urlError } from '../validate.js'
 import { TextField, TextArea, BulletList, EntryList } from './fields.jsx'
 
 export default function SectionEditor({ cv, sectionKey, setCV }) {
@@ -63,7 +64,7 @@ export default function SectionEditor({ cv, sectionKey, setCV }) {
               <TextField label="Title" value={e.title} onChange={(v) => patchEntry(i, (x) => ({ ...x, title: v }))} />
               <TextField label="Issuer" value={e.issuer} onChange={(v) => patchEntry(i, (x) => ({ ...x, issuer: v }))} />
               <TextField label="Date" value={e.date} onChange={(v) => patchEntry(i, (x) => ({ ...x, date: v }))} />
-              <TextField label="URL" value={e.url} onChange={(v) => patchEntry(i, (x) => ({ ...x, url: v }))} />
+              <TextField label="URL" type="url" placeholder="https://" validate={urlError} value={e.url} onChange={(v) => patchEntry(i, (x) => ({ ...x, url: v }))} />
               <TextField label="Credential ID" value={e.credentialId} onChange={(v) => patchEntry(i, (x) => ({ ...x, credentialId: v }))} />
             </>
           )}
